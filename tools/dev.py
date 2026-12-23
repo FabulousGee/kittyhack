@@ -49,6 +49,7 @@ OPTIONAL_FILES = (
     "config.ini",
     "notifications.json",
     "api_tokens.json",
+    "webhooks.json",
     "config.remote.ini",
     ".remote-mode",
 )

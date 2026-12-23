@@ -52,6 +52,7 @@ from src.server_ui.helpers import (
     snapshot_model_selection,
 )
 from src.server_ui.unlock_logic import entry_logic_ui, exit_logic_ui
+from src.server_ui.webhooks import webhooks_section
 from src.server_ui.context import SessionContext
 import src.startup as startup
 
@@ -1888,6 +1889,8 @@ def register_configuration(input, output, session, ctx: SessionContext):
                         style_="padding-left: 1rem !important; padding-right: 1rem !important;",
                     ),
                 ),
+                # --- Webhooks ---
+                webhooks_section(),
                 # --- API tokens ---
                 collapsible_section(
                     "api_tokens_settings",
@@ -2833,6 +2836,7 @@ def register_configuration(input, output, session, ctx: SessionContext):
         CONFIG["MQTT_IMAGE_PUBLISH_INTERVAL"] = float(
             input.mqtt_image_publish_interval()
         )
+        CONFIG["WEBHOOKS_ENABLED"] = input.btnWebhooksEnabled()
         CONFIG["RESTART_IP_CAMERA_STREAM_ON_FAILURE"] = (
             input.btnRestartIpCameraStreamOnFailure()
         )

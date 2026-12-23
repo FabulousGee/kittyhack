@@ -40,6 +40,7 @@ from src.backend.constants import (
 import src.backend.model_runtime as model_runtime
 import src.model.model_handler as _model_handler_module
 import src.backend.mqtt_bridge as mqtt_bridge
+from src.notify import dispatch_event
 from src.model import YoloModel
 from src.backend.entry_policy import (
     _identified_tag_for_entry,
@@ -801,6 +802,15 @@ def backend_main(
                 daemon=True,
             )
             db_thread.start()
+            dispatch_event(
+                event_type=event_type,
+                all_events=all_events,
+                cat_name=get_cat_name(persist_rfid) if persist_rfid else "",
+                cat_rfid=persist_rfid,
+                cat_rfid_source="rfid" if tag_id else ("camera" if tag_id_from_video else "none"),
+                motion_block_id=motion_block_id,
+                event_time=last_motion_outside_tm,
+            )
 
         first_motion_outside_tm = 0.0
         first_motion_inside_tm = 0.0

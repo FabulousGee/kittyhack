@@ -9,6 +9,7 @@ from src.server_ui.system_tab import register_system_tab
 from src.server_ui.cats import register_cats
 from src.server_ui.ai_training import register_ai_training
 from src.server_ui.configuration import register_configuration
+from src.server_ui.webhooks import register_webhooks
 from src.server_ui.wlan import register_wlan
 from src.server_ui.info import register_info
 
@@ -25,5 +26,6 @@ def register_all(input, output, session):
     register_cats(input, output, session, ctx)
     register_ai_training(input, output, session, ctx)
     register_configuration(input, output, session, ctx)
+    register_webhooks(input, output, session, ctx)
     register_wlan(input, output, session, ctx)
     register_info(input, output, session, ctx)

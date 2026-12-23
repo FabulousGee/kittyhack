@@ -154,6 +154,7 @@ user_data_names() {
         config.remote.ini \
         notifications.json \
         api_tokens.json \
+        webhooks.json \
         .remote-mode
 }
 

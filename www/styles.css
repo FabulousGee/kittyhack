@@ -5221,3 +5221,73 @@ span.kh-cat-avatar {
 }
 
 
+
+/* Webhooks in the settings: one card per webhook */
+.kh-webhook-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.kh-webhook-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 10px;
+}
+
+.kh-webhook-off .kh-webhook-url,
+.kh-webhook-off .kh-webhook-events {
+    opacity: 0.55;
+}
+
+.kh-webhook-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.kh-webhook-name {
+    font-weight: 600;
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
+}
+
+.kh-webhook-url {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.kh-webhook-url code {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.kh-webhook-events,
+.kh-webhook-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.badge.kh-webhook-event {
+    font-weight: 500;
+    white-space: normal;
+    color: var(--bs-body-color, #212529);
+    background: var(--bs-tertiary-bg, #f5f5f5);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+.kh-webhook-variables > div {
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+.kh-webhook-variables dd {
+    margin: 0.15rem 0 0;
+}
